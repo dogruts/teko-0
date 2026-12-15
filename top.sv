@@ -56,17 +56,17 @@ module top #(
     logic[31:0] mem_waddr, mem_raddr;
     logic[31:0] wb_data, mem_rdata_wb, mem_rdata_mem;
 
-    assign funct3 = imem_rdata[14:12];
-    assign funct7 = imem_rdata[31:25];
-    assign opcode = imem_rdata[6:0];
-    assign lsb = alu_result[1:0];
-    assign rs1 = imem_rdata[19:15];
-    assign rs2 = imem_rdata[24:20];
-    assign rd = imem_rdata[11:7];
+    assign funct3 = instruction_id[14:12];
+    assign funct7 = instruction_id[31:25];
+    assign opcode = instruction_id[6:0];
+    assign lsb = alu_result_mem[1:0];
+    assign rs1 = instruction_id[19:15];
+    assign rs2 = instruction_id[24:20];
+    assign rd = instruction_id[11:7];
 
 
-    assign dmem_we = memwrite;
-    assign dmem_re = memread;
+    assign dmem_we = memwrite_mem;
+    assign dmem_re = memread_mem;
 
     pc #(
         .INSTR_WIDTH(DATA_WIDTH),
